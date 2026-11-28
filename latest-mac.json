@@ -1,0 +1,10 @@
+{
+  "version": "0.8.1",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.8.1/Quadra-PDF-0.8.1-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.8.1/Quadra-PDF-0.8.1-mac-x64.zip",
+  "sha256": "58772a4101da1cebc1b18aa068ea9f40bd30ee54e9f9b2741e004c89c073fdc8",
+  "arch": "x64",
+  "minMacOS": "13.0",
+  "notes": "Quadra PDF Desktop per macOS Intel x64 (mac-v0.8.1, uso personale non firmato). Primo avvio: tasto destro → Apri oppure xattr -dr com.apple.quarantine \"/Applications/Quadra PDF.app\".",
+  "releasedAt": "2026-11-28T18:16:49Z"
+}
