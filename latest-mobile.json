@@ -1,8 +1,8 @@
 {
-  "version": "0.6.0",
-  "versionCode": 12,
-  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.6.0/Quadra-PDF-Mobile-0.6.0.apk",
-  "sha256": "213e029d0355cd42f796d77b0539d04b65dd7e91797c74c00365c6d3f2997c76",
-  "notes": "Quadra PDF Mobile 0.6.0: interfaccia premium, modifica testo dal vivo, recupero documenti solo se necessario",
-  "releasedAt": "2026-11-28T17:19:04Z"
+  "version": "0.6.1",
+  "versionCode": 13,
+  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.6.1/Quadra-PDF-Mobile-0.6.1.apk",
+  "sha256": "8502f855a18d1b96a2d2b33881ec415a9f43d9c490d25f3434d748f1f136c425",
+  "notes": "Quadra PDF Mobile 0.6.1: fix cursore/IME modifica testo dal vivo, selezione riga precisa, font calibrato ±5%, campo >=16px, apertura PDF Android 14 (polyfill Promise.withResolvers + @ActivityCallback + log QuadraOpen)",
+  "releasedAt": "2026-11-28T19:06:53Z"
 }
