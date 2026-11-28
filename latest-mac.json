@@ -1,10 +1,10 @@
 {
-  "version": "0.9.0",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.9.0/Quadra-PDF-0.9.0-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.9.0/Quadra-PDF-0.9.0-mac-x64.zip",
-  "sha256": "1045a3b4fd19fef7c02717d18d8a0a3db2e772fe5ffea1482c805c45be05d803",
+  "version": "0.10.0",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.10.0/Quadra-PDF-0.10.0-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.10.0/Quadra-PDF-0.10.0-mac-x64.zip",
+  "sha256": "4fd8a630d295d3714dcbe8f225a41a4a2032f2d9249a3c9d2d79fbbc0521077b",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Quadra PDF 0.9.0 macOS Intel x64: stampa con margini sicuri 5 mm, pagine grandi <= 9 MP, orientamento misto automatico, copie fascicolate, blocchi da 50 pagine, anteprima istantanea file pesanti > 25 MP e ricerca OCR centrata sul risultato.",
-  "releasedAt": "2026-11-28T21:56:08Z"
+  "notes": "Quadra PDF 0.10.0 macOS Intel x64: apertura buste firmate .pdf.p7m con banner firmatario e scadenza, avviso ricevute Entratel .rcc/.rel/.run e gestione app predefinita PDF.",
+  "releasedAt": "2026-11-28T22:52:47Z"
 }
