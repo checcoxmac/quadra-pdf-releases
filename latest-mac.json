@@ -1,10 +1,10 @@
 {
-  "version": "0.8.2",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.8.2/Quadra-PDF-0.8.2-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.8.2/Quadra-PDF-0.8.2-mac-x64.zip",
-  "sha256": "4cb0442314ff3be0c2d565d44ec37a05842407d598373e31ce2904d4f48fd111",
+  "version": "0.9.0",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.9.0/Quadra-PDF-0.9.0-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.9.0/Quadra-PDF-0.9.0-mac-x64.zip",
+  "sha256": "1045a3b4fd19fef7c02717d18d8a0a3db2e772fe5ffea1482c805c45be05d803",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Quadra PDF Desktop per macOS Intel x64 (mac-v0.8.2, uso personale non firmato). Primo avvio: tasto destro → Apri oppure xattr -dr com.apple.quarantine \"/Applications/Quadra PDF.app\".",
-  "releasedAt": "2026-11-28T19:34:47Z"
+  "notes": "Quadra PDF 0.9.0 macOS Intel x64: stampa con margini sicuri 5 mm, pagine grandi <= 9 MP, orientamento misto automatico, copie fascicolate, blocchi da 50 pagine, anteprima istantanea file pesanti > 25 MP e ricerca OCR centrata sul risultato.",
+  "releasedAt": "2026-11-28T21:56:08Z"
 }
