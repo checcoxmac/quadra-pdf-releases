@@ -2,9 +2,9 @@
   "version": "0.13.0",
   "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.13.0/Quadra-PDF-0.13.0-mac-x64.dmg",
   "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.13.0/Quadra-PDF-0.13.0-mac-x64.zip",
-  "sha256": "ecc9fb5b00d5720dd4175fb2afc73efaead12c729c523dd3e50f811b4d9f4d6f",
+  "sha256": "4c0e07c7aaf1bc7bf1f7c97bafdaf4b8dc9b376165c7ae7e0a1a8696aef8c2eb",
   "arch": "x64",
   "minMacOS": "13.0",
   "notes": "Quadra PDF 0.13.0 macOS: nuova funzione Rendi come nuovo (Migliora la scansione con raddrizzamento righe e contrasto adattivo + Ricrea come PDF digitale vettoriale con revisione OCR) e stabilita PDF->Word.",
-  "releasedAt": "2026-11-29T11:58:51Z"
+  "releasedAt": "2026-11-29T12:11:11Z"
 }
