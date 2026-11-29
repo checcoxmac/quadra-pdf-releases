@@ -1,8 +1,8 @@
 {
-  "version": "0.6.4",
-  "versionCode": 17,
-  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.6.4/Quadra-PDF-Mobile-0.6.4.apk",
-  "sha256": "f3026b24e3682962cb77fecb5b721be8f4dbe94cebabbb81186ac4a92664b4d9",
-  "notes": "Quadra PDF Mobile 0.6.4 (build 17): rimozione pixel vecchi sulle scansioni, unione righe OCR sulla stessa baseline, dimensione/grassetto reali su scansioni, visualViewport sopra tastiera, campo in-view con zoom, fascia bozza mai sul documento attivo, deduplica SHA-256 e salvataggio atomico.",
-  "releasedAt": "2026-11-29T09:26:44Z"
+  "version": "0.7.0",
+  "versionCode": 18,
+  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.7.0/Quadra-PDF-Mobile-0.7.0.apk",
+  "sha256": "87c35f63e91de4abb1170bcbd18f936337d870d641d73c2fe5d4e21885896afd",
+  "notes": "Quadra PDF Mobile v0.7.0 (build 18): Rendi come nuovo on-device senza MuPDF, Fatture XML in vista Compatta A4 predefinita, filtro Storico Fatture con note di credito negative ed Export Excel, apertura multipla XML senza perdite e nuovi Consigli Home interattivi.",
+  "releasedAt": "2026-11-29T14:29:23Z"
 }
