@@ -1,10 +1,10 @@
 {
-  "version": "0.12.0",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.12.0/Quadra-PDF-0.12.0-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.12.0/Quadra-PDF-0.12.0-mac-x64.zip",
-  "sha256": "01a0b98a59b2194bf3194a4a6be9f2643bacc75e44c245cbcccdc3f97c8e73f8",
+  "version": "0.13.0",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.13.0/Quadra-PDF-0.13.0-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.13.0/Quadra-PDF-0.13.0-mac-x64.zip",
+  "sha256": "ecc9fb5b00d5720dd4175fb2afc73efaead12c729c523dd3e50f811b4d9f4d6f",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Quadra PDF 0.12.0 macOS: esportazione PDF->Word migliorata (scansioni grandi/Photoshop scalate in A4 con OCR, caselle ampie senza testo tagliato, timbri e firme completi, lingua it-IT e formato Word moderno).",
-  "releasedAt": "2026-11-29T10:47:23Z"
+  "notes": "Quadra PDF 0.13.0 macOS: nuova funzione Rendi come nuovo (Migliora la scansione con raddrizzamento righe e contrasto adattivo + Ricrea come PDF digitale vettoriale con revisione OCR) e stabilita PDF->Word.",
+  "releasedAt": "2026-11-29T11:58:51Z"
 }
