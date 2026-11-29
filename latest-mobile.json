@@ -1,8 +1,8 @@
 {
-  "version": "0.6.2",
-  "versionCode": 14,
-  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.6.2/Quadra-PDF-Mobile-0.6.2.apk",
-  "sha256": "b0c5dc0a6ff36751cd0a468ee266c398e7e25f65aceaac4fd6105c6616e87483",
-  "notes": "Redazione vettoriale nativa senza rasterizzazione, gestione testo lungo senza troncamenti, cursore a fine riga, barra avanzamento apertura file e pulizia bozza dopo salvataggio.",
-  "releasedAt": "2026-11-28T20:12:57Z"
+  "version": "0.6.3",
+  "versionCode": 15,
+  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.6.3/Quadra-PDF-Mobile-0.6.3.apk",
+  "sha256": "2f4c70155bca99298f29e0ed62a07746c3fb210a590cbe8ae3408ab38186e2f9",
+  "notes": "Quadra PDF Mobile 0.6.3: barra modifica sopra tastiera, Invio Gboard conferma, bozza mai persa, cornice e limite 85%, nomi _modificato_N e Fatture XML offline",
+  "releasedAt": "2026-11-29T01:16:28Z"
 }
