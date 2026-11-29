@@ -1,10 +1,10 @@
 {
-  "version": "0.14.0",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.14.0/Quadra-PDF-0.14.0-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.14.0/Quadra-PDF-0.14.0-mac-x64.zip",
-  "sha256": "fe2fb6c4da14c9bee76caef27833d63c469c4e0df3648e523f6fe08e616068ec",
+  "version": "0.14.1",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.14.1/Quadra-PDF-0.14.1-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.14.1/Quadra-PDF-0.14.1-mac-x64.zip",
+  "sha256": "7d8027feac05230a0859fe7b30800dedc65b0c458eb3c8eda9009e162874e7c0",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Quadra PDF Desktop v0.14.0 (macOS Intel x64): apertura simultanea di più fatture XML senza perdite, note di credito negative (badge NC), schede compatte e barra icone su schermi piccoli, validazione post-OCR CF/P.IVA/IBAN/date per Rendi come nuovo, contrasto scuro migliorato e nuovi Consigli Home interattivi offline.",
-  "releasedAt": "2026-11-29T14:25:28Z"
+  "notes": "Quadra PDF Desktop v0.14.1 (macOS): file recenti su una riga con troncamento centrale, icone distinte per PDF/immagine/XML, rimozione singola e Svuota elenco, consigli Home sotto al sottotitolo, numeri fatture XML a destra e cursore Rendi come nuovo calibrato.",
+  "releasedAt": "2026-11-29T16:04:18Z"
 }
