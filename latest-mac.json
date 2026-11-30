@@ -1,10 +1,10 @@
 {
-  "version": "0.15.0",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.15.0/Quadra-PDF-0.15.0-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.15.0/Quadra-PDF-0.15.0-mac-x64.zip",
-  "sha256": "2fb87846e47ab132906f3f492a63d9c623bdb11f2b5799a5f4405d724069c004",
+  "version": "0.15.1",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.15.1/Quadra-PDF-0.15.1-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.15.1/Quadra-PDF-0.15.1-mac-x64.zip",
+  "sha256": "22980d38d94014122a6b85381155f0c6b14f396cfa349877a5ef013f2ef6c7fa",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Ruota rapido in modalità Leggi, rilevamento automatico pagine storte o capovolte, barra di scorrimento grande ad alto contrasto AA con tooltip pagina e troncamento file recenti a tutta larghezza.",
-  "releasedAt": "2026-11-30T13:00:46Z"
+  "notes": "Quadra PDF Desktop Mac 0.15.1: rilevamento OSD 150 DPI con fallback TSV e spazi in tessdata, raddrizzamento combinato rotazione+inclinazione, miniature double-buffered stabili, rotazione manuale silenziosa, fascia unica Scansione e scrollbar miniature/documento migliorate.",
+  "releasedAt": "2026-11-30T14:54:26Z"
 }
