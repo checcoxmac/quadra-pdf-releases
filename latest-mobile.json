@@ -1,8 +1,8 @@
 {
-  "version": "0.7.1",
-  "versionCode": 19,
-  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.7.1/Quadra-PDF-Mobile-0.7.1.apk",
-  "sha256": "ea516aa7bef938b2de2ea33241fcf78edc2649343ac5eab5aed396717e42aadc",
-  "notes": "Quadra PDF Mobile v0.7.1 (build 19): Rendi come nuovo Modalità B con timbri/firme trasparenti, dimensioni/margini/grassetti uniformi e correzioni P.IVA/parole incollate, salvataggio pulito copia _come_nuovo.pdf, cursore Prima/Dopo calibrato, nomi leggibili fatture XML, consigli Home filtrati e apertura rapida PDF (< 2 s).",
-  "releasedAt": "2026-11-29T16:05:51Z"
+  "version": "0.8.0",
+  "versionCode": 20,
+  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.8.0/Quadra-PDF-Mobile-0.8.0.apk",
+  "sha256": "7c6deeec2b27fd44dc253452443ddaf4b686b4891895cdc893109912d2a938d2",
+  "notes": "Ruota rapido, rilevamento pagine storte o capovolte, barra di scorrimento grande su computer, indice SHA-256 all'avvio, onboarding solo al primo avvio e font Mode B calibrato.",
+  "releasedAt": "2026-11-30T13:04:20Z"
 }
