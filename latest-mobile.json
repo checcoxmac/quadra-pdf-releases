@@ -1,8 +1,8 @@
 {
-  "version": "0.8.0",
-  "versionCode": 20,
-  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.8.0/Quadra-PDF-Mobile-0.8.0.apk",
-  "sha256": "7c6deeec2b27fd44dc253452443ddaf4b686b4891895cdc893109912d2a938d2",
-  "notes": "Ruota rapido, rilevamento pagine storte o capovolte, barra di scorrimento grande su computer, indice SHA-256 all'avvio, onboarding solo al primo avvio e font Mode B calibrato.",
-  "releasedAt": "2026-11-30T13:04:20Z"
+  "version": "0.8.1",
+  "versionCode": 21,
+  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.8.1/Quadra-PDF-Mobile-0.8.1.apk",
+  "sha256": "8ce81c43821d322c1dabe6be84f7cac36b19d77ec6794e98ef8342b125f9eede",
+  "notes": "Quadra PDF Mobile 0.8.1 (build 21): rilevamento orientamento/inclinazione ML Kit in passaggio singolo rapido, raddrizzamento combinato rotazione+inclinazione, badge Organizza ancorato alle miniature e adattamento automatico pagine miste verticali/orizzontali.",
+  "releasedAt": "2026-11-30T14:49:49Z"
 }
