@@ -1,10 +1,10 @@
 {
-  "version": "0.14.1",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.14.1/Quadra-PDF-0.14.1-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.14.1/Quadra-PDF-0.14.1-mac-x64.zip",
-  "sha256": "7d8027feac05230a0859fe7b30800dedc65b0c458eb3c8eda9009e162874e7c0",
+  "version": "0.15.0",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.15.0/Quadra-PDF-0.15.0-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.15.0/Quadra-PDF-0.15.0-mac-x64.zip",
+  "sha256": "2fb87846e47ab132906f3f492a63d9c623bdb11f2b5799a5f4405d724069c004",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Quadra PDF Desktop v0.14.1 (macOS): file recenti su una riga con troncamento centrale, icone distinte per PDF/immagine/XML, rimozione singola e Svuota elenco, consigli Home sotto al sottotitolo, numeri fatture XML a destra e cursore Rendi come nuovo calibrato.",
-  "releasedAt": "2026-11-29T16:04:18Z"
+  "notes": "Ruota rapido in modalità Leggi, rilevamento automatico pagine storte o capovolte, barra di scorrimento grande ad alto contrasto AA con tooltip pagina e troncamento file recenti a tutta larghezza.",
+  "releasedAt": "2026-11-30T13:00:46Z"
 }
