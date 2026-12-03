@@ -1,10 +1,10 @@
 {
-  "version": "0.16.0",
-  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.16.0/Quadra-PDF-0.16.0-mac-x64.dmg",
-  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.16.0/Quadra-PDF-0.16.0-mac-x64.zip",
-  "sha256": "54bf1be8912b7499b697f5e71d61c9489e82addbdf1b7a0d59aefe8e6594526e",
+  "version": "0.17.0",
+  "dmgUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.17.0/Quadra-PDF-0.17.0-mac-x64.dmg",
+  "zipUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mac-v0.17.0/Quadra-PDF-0.17.0-mac-x64.zip",
+  "sha256": "0047985326dfe1de96a240cf91bc8e9fb5a72b558dd2616d56b9533600282835",
   "arch": "x64",
   "minMacOS": "13.0",
-  "notes": "Quadra PDF Desktop v0.16.0 per macOS: apertura diretta file con animazione, schede in finestre separate, affiancamento side-by-side e ripristino multi-finestra.",
-  "releasedAt": "2026-12-03T12:45:28Z"
+  "notes": "Quadra PDF Desktop v0.17.0 per macOS: rilevamento PDF predefinito affidabile, pannello miniature stile Acrobat ridimensionabile (F4), barra superiore senza sovrapposizioni, avvisi in riga singola e rilevamento scansioni migliorato.",
+  "releasedAt": "2026-12-03T15:14:04Z"
 }
