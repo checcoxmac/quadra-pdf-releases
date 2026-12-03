@@ -1,0 +1,28 @@
+{
+  "version": "0.9.1-1796305861682",
+  "generatedAt": "2026-12-03T13:51:01.682Z",
+  "assets": [
+    "./",
+    "./assets/index-CPWGq8Hi.js",
+    "./assets/index-PjD1iPDZ.css",
+    "./assets/inter-latin-400-normal-C38fXH4l.woff2",
+    "./assets/inter-latin-500-normal-Cerq10X2.woff2",
+    "./assets/inter-latin-600-normal-LgqL8muc.woff2",
+    "./assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+    "./assets/inter-latin-ext-400-normal-C1nco2VV.woff2",
+    "./assets/inter-latin-ext-500-normal-CV4jyFjo.woff2",
+    "./assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2",
+    "./assets/inter-latin-ext-700-normal-Ca8adRJv.woff2",
+    "./assets/web-DtPbseN5.js",
+    "./assets/webPrint-DCAAgYws.js",
+    "./assets/webQr-m2ZG5VUV.js",
+    "./assets/xslt-processor-B1O5LaIO.js",
+    "./icons/apple-touch-icon.png",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png",
+    "./icons/icon-maskable-512.png",
+    "./index.html",
+    "./manifest.webmanifest",
+    "./vendor/pdfjs/pdf.worker.min.mjs"
+  ]
+}
