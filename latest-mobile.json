@@ -1,8 +1,8 @@
 {
-  "version": "0.9.0",
-  "versionCode": 22,
-  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.9.0/Quadra-PDF-Mobile-0.9.0.apk",
-  "sha256": "12c47a01f4c51ced67b69f2b58862929f3279feb4f8e28b8ded1f58937e30e28",
-  "notes": "Quadra PDF Mobile v0.9.0 (build 22): apertura diretta file con animazione e banner Scansione unificato.",
-  "releasedAt": "2026-12-03T12:47:43Z"
+  "version": "0.9.1",
+  "versionCode": 23,
+  "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.9.1/Quadra-PDF-Mobile-0.9.1.apk",
+  "sha256": "de63b2e75bf0fe05cc1f4f83800cab4796f863c1a1ae1da92e095a1c0294ef7c",
+  "notes": "Quadra PDF Mobile 0.9.1 (build 23): tolta la barra bianca con il titolo sopra l'app e la barra di scorrimento larga sul telefono.",
+  "releasedAt": "2026-12-03T13:50:24Z"
 }
