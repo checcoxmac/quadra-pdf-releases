@@ -3,6 +3,6 @@
   "versionCode": 24,
   "apkUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/mobile-v0.10.0/Quadra-PDF-Mobile-0.10.0.apk",
   "sha256": "8f3524ecca914c675f1b8d4a0e6098f376237f6fd1a9b74414b33c7e553f31b0",
-  "notes": "Quadra",
-  "releasedAt": "2026-12-23T11:41:37Z"
+  "notes": "Quadra PDF Mobile 0.10.0 (build 24): scelta tra Scatto io e Scatto automatico, modifica testo corretta sulle pagine ruotate.",
+  "releasedAt": "2026-12-23T11:42:57Z"
 }
