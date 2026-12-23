@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Scarica Quadra PDF per Windows, Mac, Android, iPhone e iPad: suite PDF offline e gratuita con OCR italiano, firme e modifica testo." />
+    <meta name="theme-color" content="#071114" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png" />
+    <title>Scarica Quadra PDF — Windows, Mac, Android, iPhone e iPad</title>
+    <style>
+      :root,
+      [data-theme='dark'] {
+        color-scheme: dark;
+        --q-paper: #071114;
+        --q-surface: rgba(12, 26, 31, 0.88);
+        --q-surface-strong: rgba(15, 33, 39, 0.96);
+        --q-ink: #f2f7f5;
+        --q-secondary: #d4e6df;
+        --q-muted: #9fc2b7;
+        --q-accent: #5ad1aa;
+        --q-accent-soft: rgba(90, 209, 170, 0.14);
+        --q-btn-bg: #0b6b57;
+        --q-btn-bg-hover: #084d3f;
+        --q-btn-fg: #ffffff;
+        --q-line: #27484f;
+        --q-line-soft: #1b373d;
+        --q-glow: rgba(90, 209, 170, 0.24);
+        --q-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+      }
+
+      [data-theme='light'] {
+        color-scheme: light;
+        --q-paper: #f4f7f6;
+        --q-surface: rgba(255, 255, 255, 0.92);
+        --q-surface-strong: #ffffff;
+        --q-ink: #0c1a16;
+        --q-secondary: #1e352e;
+        --q-muted: #2f463f;
+        --q-accent: #095c4b;
+        --q-accent-soft: #e6f2ee;
+        --q-btn-bg: #0b6b57;
+        --q-btn-bg-hover: #084d3f;
+        --q-btn-fg: #ffffff;
+        --q-line: #b8cbc4;
+        --q-line-soft: #d6e3de;
+        --q-glow: rgba(11, 107, 87, 0.16);
+        --q-shadow: 0 10px 28px rgba(10, 28, 22, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: var(--q-paper);
+        color: var(--q-ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Onda statica famiglia Quadra */
+      .onda-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .onda-glow-1 {
+        position: absolute;
+        width: 780px;
+        height: 780px;
+        top: -280px;
+        right: -220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(90, 209, 170, 0.18) 0%, rgba(90, 209, 170, 0) 68%);
+      }
+
+      .onda-glow-2 {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        bottom: -260px;
+        left: -200px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(11, 107, 87, 0.18) 0%, rgba(11, 107, 87, 0) 68%);
+      }
+
+      [data-theme='light'] .onda-glow-1 {
+        background: radial-gradient(circle, rgba(11, 107, 87, 0.11) 0%, rgba(11, 107, 87, 0) 68%);
+      }
+
+      [data-theme='light'] .onda-glow-2 {
+        background: radial-gradient(circle, rgba(90, 209, 170, 0.14) 0%, rgba(90, 209, 170, 0) 68%);
+      }
+
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 20px 18px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      /* Header */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        border-radius: 16px;
+        background: var(--q-surface);
+        border: 1px solid var(--q-line);
+        box-shadow: var(--q-shadow);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--q-ink);
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span strong {
+        color: var(--q-accent);
+      }
+
+      .top-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 15px;
+        border-radius: 11px;
+        border: 1px solid var(--q-line);
+        background: var(--q-surface-strong);
+        color: var(--q-ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        border-color: var(--q-accent);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--q-btn-bg);
+        border-color: transparent;
+        color: var(--q-btn-fg);
+        box-shadow: 0 6px 18px var(--q-glow);
+      }
+
+      .btn-primary:hover {
+        background: var(--q-btn-bg-hover);
+        border-color: transparent;
+      }
+
+      .btn-hero {
+        padding: 13px 22px;
+        font-size: 15px;
+        border-radius: 13px;
+      }
+
+      .icon-only-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+      }
+
+      /* Hero */
+      .hero {
+        border-radius: 22px;
+        padding: 32px 24px;
+        background: var(--q-surface);
+        border: 1px solid var(--q-line);
+        box-shadow: var(--q-shadow);
+        backdrop-filter: blur(14px);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--q-accent-soft);
+        color: var(--q-accent);
+        border: 1px solid rgba(90, 209, 170, 0.28);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(26px, 4.2vw, 38px);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 640px;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: var(--q-secondary);
+      }
+
+      .trust-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 2px;
+      }
+
+      .pill {
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--q-muted);
+        border: 1px solid var(--q-line-soft);
+        background: var(--q-surface-strong);
+      }
+
+      .hero-cta-wrap {
+        margin-top: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .hero-detected-note {
+        font-size: 12.5px;
+        color: var(--q-muted);
+      }
+
+      /* 2x2 Grid Platform Cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .platform-card {
+        position: relative;
+        border-radius: 20px;
+        padding: 22px 20px;
+        background: var(--q-surface);
+        border: 1px solid var(--q-line);
+        box-shadow: var(--q-shadow);
+        backdrop-filter: blur(14px);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .platform-card.recommended {
+        border-color: var(--q-accent);
+        box-shadow: 0 0 0 1px var(--q-accent), 0 14px 36px var(--q-glow);
+      }
+
+      .rec-badge {
+        display: none;
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        background: var(--q-accent);
+        color: #071114;
+      }
+
+      [data-theme='light'] .rec-badge {
+        color: #ffffff;
+      }
+
+      .platform-card.recommended .rec-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .os-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--q-accent-soft);
+        color: var(--q-accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border: 1px solid var(--q-line-soft);
+      }
+
+      .card-title-group {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .card-title-group h2 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.015em;
+      }
+
+      .card-meta {
+        margin-top: 3px;
+        font-size: 12.5px;
+        color: var(--q-accent);
+        font-weight: 600;
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--q-secondary);
+        flex: 1;
+      }
+
+      .card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .card-actions .btn {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+
+      .card-footnote {
+        font-size: 12px;
+        color: var(--q-muted);
+        line-height: 1.4;
+      }
+
+      /* Guide accordion */
+      .guide-card {
+        border-radius: 18px;
+        padding: 18px 20px;
+        background: var(--q-surface);
+        border: 1px solid var(--q-line);
+        box-shadow: var(--q-shadow);
+      }
+
+      .guide-card h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      .guide-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      details.guide-item {
+        border: 1px solid var(--q-line-soft);
+        border-radius: 12px;
+        background: var(--q-surface-strong);
+        padding: 10px 14px;
+      }
+
+      details.guide-item summary {
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--q-ink);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      details.guide-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.guide-item summary::after {
+        content: '+';
+        font-size: 16px;
+        color: var(--q-accent);
+        font-weight: 700;
+      }
+
+      details.guide-item[open] summary::after {
+        content: '−';
+      }
+
+      details.guide-item p {
+        margin: 8px 0 2px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--q-secondary);
+      }
+
+      /* Footer */
+      .footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding-top: 4px;
+        text-align: center;
+      }
+
+      .footer a {
+        color: var(--q-accent);
+        font-size: 13px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
+      }
+
+      .author-credit {
+        font-size: 11.5px;
+        color: var(--q-muted);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        border-radius: 12px;
+        background: var(--q-surface-strong);
+        border: 1px solid var(--q-accent);
+        color: var(--q-ink);
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: var(--q-shadow);
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+      }
+
+      @media (max-width: 720px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .platform-card.recommended {
+          order: -1;
+        }
+        .hero {
+          padding: 24px 16px;
+        }
+        .topbar {
+          padding: 10px 12px;
+        }
+        .btn-copy-label {
+          display: none;
+        }
+      }
+    
+      /* Aggiunte pagina download automatica */
+      .card-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 14px;
+        font-size: 12.5px;
+      }
+
+      .card-links a,
+      .card-links .link-btn {
+        color: var(--q-accent);
+        text-decoration: none;
+        font-weight: 600;
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .card-links a:hover,
+      .card-links .link-btn:hover {
+        text-decoration: underline;
+      }
+
+      .card-links .sep {
+        color: var(--q-line);
+      }
+
+      .card-meta.loading {
+        opacity: 0.75;
+      }
+
+      .req-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--q-muted);
+      }
+
+      .status-line {
+        font-size: 11.5px;
+        color: var(--q-muted);
+      }
+
+      details.guide-item ol {
+        margin: 8px 0 2px;
+        padding-left: 18px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--q-secondary);
+      }
+
+      details.guide-item code {
+        font-size: 12px;
+        padding: 1px 5px;
+        border-radius: 6px;
+        background: var(--q-accent-soft);
+        color: var(--q-ink);
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--q-accent);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="onda-bg" aria-hidden="true">
+      <div class="onda-glow-1"></div>
+      <div class="onda-glow-2"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="https://checcoxmac.github.io/quadra-pdf-releases/" aria-label="Quadra PDF">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="qGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0b6b57" />
+                <stop offset="100%" stop-color="#5ad1aa" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#qGrad)" fill-opacity="0.18" stroke="url(#qGrad)" stroke-width="2.5" />
+            <path d="M22 18h14l10 10v18a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4Z" stroke="#5ad1aa" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M36 18v10h10" stroke="#5ad1aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M35 37l11 11" stroke="#5ad1aa" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <span>Quadra <strong>PDF</strong></span>
+        </a>
+
+        <div class="top-actions">
+          <button type="button" id="copyLinkBtn" class="btn" aria-label="Copia link di questa pagina">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="btn-copy-label">Copia link</span>
+          </button>
+          <button type="button" id="themeBtn" class="btn icon-only-btn" aria-label="Cambia tema chiaro/scuro" title="Cambia tema chiaro/scuro">
+            <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero" aria-label="Introduzione e scaricamento rapido">
+        <span class="hero-eyebrow">Suite PDF offline e gratuita</span>
+        <h1>Scarica Quadra PDF</h1>
+        <p>
+          Leggi, scansiona con OCR italiano, modifica il testo, compila moduli, firma e timbra i tuoi PDF. Tutto resta sul tuo dispositivo: niente cloud, niente account, niente abbonamenti.
+        </p>
+        <div class="trust-pills" aria-label="Caratteristiche principali">
+          <span class="pill">100% offline</span>
+          <span class="pill">Gratuito</span>
+          <span class="pill">Nessun account</span>
+          <span class="pill">Aggiornamenti automatici</span>
+        </div>
+        <div class="hero-cta-wrap">
+          <a id="heroPrimaryBtn" class="btn btn-primary btn-hero" href="#card-windows">
+            <span id="heroPrimaryLabel">Scegli la tua versione qui sotto</span>
+          </a>
+          <span id="heroDetectedNote" class="hero-detected-note"></span>
+        </div>
+      </section>
+
+      <main class="cards-grid" aria-label="Versioni disponibili per piattaforma">
+        <!-- Windows -->
+        <article id="card-windows" class="platform-card">
+          <span class="rec-badge">Consigliato per questo dispositivo</span>
+          <div class="card-head">
+            <div class="os-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="1" />
+                <rect x="13" y="3" width="8" height="8" rx="1" />
+                <rect x="3" y="13" width="8" height="8" rx="1" />
+                <rect x="13" y="13" width="8" height="8" rx="1" />
+              </svg>
+            </div>
+            <div class="card-title-group">
+              <h2>Windows</h2>
+              <div class="card-meta loading" id="meta-windows">Verifica ultima versione…</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            La suite completa: modifica testo anche sulle scansioni, OCR italiano, firme e timbri, moduli, protezione con password, confronto PDF, estratti conto in Excel e PDF leggeri per PEC.
+          </p>
+          <div class="card-actions">
+            <a id="btn-windows" class="btn btn-primary" href="https://github.com/checcoxmac/quadra-pdf-releases/releases/latest">Scarica per Windows</a>
+            <div class="card-links">
+              <span class="req-line">Windows 10 e 11 · 64 bit</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <a id="notes-windows" href="https://github.com/checcoxmac/quadra-pdf-releases/releases/latest" target="_blank" rel="noopener noreferrer">Novità</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- macOS -->
+        <article id="card-macos" class="platform-card">
+          <span class="rec-badge">Consigliato per questo dispositivo</span>
+          <div class="card-head">
+            <div class="os-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M2 19h20" />
+              </svg>
+            </div>
+            <div class="card-title-group">
+              <h2>Mac</h2>
+              <div class="card-meta loading" id="meta-macos">Verifica ultima versione…</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            La stessa suite di Windows, con OCR italiano incluso. Può diventare il lettore PDF predefinito del Mac e si aggiorna da sola.
+          </p>
+          <div class="card-actions">
+            <a id="btn-macos" class="btn btn-primary" href="https://github.com/checcoxmac/quadra-pdf-releases/releases">Scarica per Mac</a>
+            <div class="card-links">
+              <span class="req-line">Mac Intel · macOS 13 o successivo</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <a id="notes-macos" href="https://github.com/checcoxmac/quadra-pdf-releases/releases" target="_blank" rel="noopener noreferrer">Novità</a>
+              <span class="sep" aria-hidden="true">·</span>
+              <a href="#guida-mac">Primo avvio</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Android -->
+        <article id="card-android" class="platform-card">
+          <span class="rec-badge">Consigliato per questo dispositivo</span>
+          <div class="card-head">
+            <div class="os-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 10v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7Z" />
+                <path d="M7 10a5 5 0 0 1 10 0" />
+                <path d="m8 5 1.5 2M16 5l-1.5 2" />
+                <circle cx="10" cy="8.5" r=".5" fill="currentColor" />
+                <circle cx="14" cy="8.5" r=".5" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="card-title-group">
+              <h2>Android</h2>
+              <div class="card-meta loading" id="meta-android">Verifica ultima versione…</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Scanner con bordi automatici, OCR italiano, firme e timbri col dito, archivio per cliente, stampa e aggiornamenti dentro l'app, senza Google Play.
+          </p>
+          <div class="card-actions">
+            <a id="btn-android" class="btn btn-primary" href="https://github.com/checcoxmac/quadra-pdf-releases/releases">Scarica APK Android</a>
+            <div class="card-links">
+              <span class="req-line">Android 10 o successivo</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <a id="notes-android" href="https://github.com/checcoxmac/quadra-pdf-releases/releases" target="_blank" rel="noopener noreferrer">Novità</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- iPhone / iPad -->
+        <article id="card-ios" class="platform-card">
+          <span class="rec-badge">Consigliato per questo dispositivo</span>
+          <div class="card-head">
+            <div class="os-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M11 18h2" />
+              </svg>
+            </div>
+            <div class="card-title-group">
+              <h2>iPhone e iPad</h2>
+              <div class="card-meta" id="meta-ios">App web installabile · sempre aggiornata</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Scanner con la fotocamera, pulizia pieghe e ombre, OCR italiano, firme e stampa AirPrint. Si apre da Safari e funziona anche senza internet.
+          </p>
+          <div class="card-actions">
+            <a id="btn-ios" class="btn btn-primary" href="https://checcoxmac.github.io/quadra-pdf-releases/">Apri per iPhone e iPad</a>
+            <div class="card-links">
+              <span class="req-line">Safari · Condividi → Aggiungi alla schermata Home</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <button type="button" id="copyWebUrlBtn" class="link-btn">Copia link app</button>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <section class="guide-card" aria-label="Guida rapida di installazione">
+        <h3>Guida rapida all'installazione</h3>
+        <div class="guide-list">
+          <details class="guide-item">
+            <summary>Windows: installazione</summary>
+            <p>
+              Apri il file <code>Quadra-PDF-Setup-….exe</code> scaricato. Se compare l'avviso blu di Windows SmartScreen, scegli <strong>Ulteriori informazioni → Esegui comunque</strong>: l'app è indipendente e non ha una firma commerciale. Quadra PDF diventa il programma per aprire i PDF e gli aggiornamenti arrivano da soli.
+            </p>
+          </details>
+          <details class="guide-item" id="guida-mac">
+            <summary>Mac: installazione e primo avvio</summary>
+            <ol>
+              <li>Apri il file <code>.dmg</code> e trascina <strong>Quadra PDF</strong> nella cartella <strong>Applicazioni</strong>.</li>
+              <li>La prima volta apri l'app con <strong>tasto destro → Apri → Apri</strong>. Su macOS 15 o successivo: <strong>Impostazioni di Sistema → Privacy e sicurezza → Apri comunque</strong>. Serve una volta sola, perché l'app non è firmata da Apple.</li>
+              <li>Per aprire sempre i PDF con Quadra: in Finder seleziona un PDF, <strong>Archivio → Ottieni informazioni → Apri con: Quadra PDF → Modifica tutto…</strong></li>
+            </ol>
+          </details>
+          <details class="guide-item">
+            <summary>Mac con chip Apple (M1, M2, M3, M4)</summary>
+            <p>
+              La versione per Mac è pensata per i processori Intel. Sui Mac con chip Apple, finché non arriva la versione dedicata, usa la <a id="link-mac-web" href="https://checcoxmac.github.io/quadra-pdf-releases/">app web</a>: in Safari scegli <strong>File → Aggiungi al Dock</strong> e la trovi tra le tue app.
+            </p>
+          </details>
+          <details class="guide-item">
+            <summary>Android: installare l'APK</summary>
+            <p>
+              Scarica il file <code>.apk</code>, toccalo dalla notifica di download completato e, se richiesto, attiva una volta <strong>Consenti da questa origine</strong>. Le versioni successive vengono proposte direttamente dentro l'app.
+            </p>
+          </details>
+          <details class="guide-item">
+            <summary>iPhone e iPad: aggiungere alla schermata Home</summary>
+            <p>
+              Apri il link con <strong>Safari</strong>, tocca <strong>Condividi</strong> (il quadrato con la freccia in su) e scegli <strong>Aggiungi alla schermata Home</strong>. Dopo il primo avvio funziona anche senza internet e si aggiorna da sola.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="https://github.com/checcoxmac/quadra-pdf-releases/releases" target="_blank" rel="noopener noreferrer">Tutte le versioni e le note di rilascio</a>
+        <div id="statusLine" class="status-line" role="status" aria-live="polite"></div>
+        <div class="author-credit">Ideato da Francesco Balestrieri</div>
+      </footer>
+    </div>
+
+    <div id="toastBanner" class="toast" role="status" aria-live="polite">Link copiato negli appunti</div>
+
+    <script>
+      (function () {
+        'use strict';
+        var REPO = 'checcoxmac/quadra-pdf-releases';
+        var RELEASES = 'https://github.com/' + REPO + '/releases';
+        var API = 'https://api.github.com/repos/' + REPO + '/releases?per_page=100';
+        var RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+        var PROD_WEB_URL = 'https://checcoxmac.github.io/quadra-pdf-releases/';
+        var IS_LOCAL = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+        var WEB_APP_URL = IS_LOCAL ? '../' : PROD_WEB_URL;
+
+        ['#btn-ios', '.brand', '#link-mac-web'].forEach(function (sel) {
+          var el = document.querySelector(sel);
+          if (el) el.setAttribute('href', WEB_APP_URL);
+        });
+
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker
+              .getRegistrations()
+              .then(function (regs) {
+                regs.forEach(function (reg) {
+                  if (reg.waiting) {
+                    try {
+                      reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    } catch (e) {}
+                  }
+                  reg.update().catch(function () {});
+                });
+              })
+              .catch(function () {});
+          }
+        } catch (e) {}
+
+        // Valori di riserva: applicati solo se nessuna sorgente di rete risponde.
+        var FALLBACK = {
+          windows: {
+            ver: '0.14.1',
+            url: RELEASES + '/download/v0.14.1/Quadra-PDF-Setup-0.14.1.exe',
+            size: 197867170,
+            date: '2026-11-29T17:00:00Z',
+            notes: RELEASES + '/tag/v0.14.1'
+          },
+          macos: {
+            ver: '0.14.1',
+            url: RELEASES + '/download/mac-v0.14.1/Quadra-PDF-0.14.1-mac-x64.dmg',
+            size: 243292996,
+            date: '2026-11-29T17:00:00Z',
+            notes: RELEASES + '/tag/mac-v0.14.1'
+          },
+          android: {
+            ver: '0.7.1',
+            url: RELEASES + '/download/mobile-v0.7.1/Quadra-PDF-Mobile-0.7.1.apk',
+            size: 81785250,
+            date: '2026-11-29T17:00:00Z',
+            notes: RELEASES + '/tag/mobile-v0.7.1'
+          }
+        };
+        var state = { windows: null, macos: null, android: null };
+        var KIND = {
+          windows: { label: 'Scarica per Windows', file: 'installer' },
+          macos: { label: 'Scarica per Mac', file: 'DMG' },
+          android: { label: 'Scarica APK Android', file: 'APK' }
+        };
+
+        function parseVer(v) {
+          return String(v || '')
+            .replace(/^[^0-9]*/, '')
+            .split('.')
+            .map(function (n) { return parseInt(n, 10) || 0; });
+        }
+        function cmpVer(a, b) {
+          var x = parseVer(a);
+          var y = parseVer(b);
+          for (var i = 0; i < Math.max(x.length, y.length, 3); i++) {
+            var d = (x[i] || 0) - (y[i] || 0);
+            if (d !== 0) return d > 0 ? 1 : -1;
+          }
+          return 0;
+        }
+        function formatMb(bytes) {
+          if (!bytes || bytes <= 0) return '';
+          return Math.round(bytes / (1024 * 1024)) + ' MB';
+        }
+        function formatDate(iso) {
+          if (!iso) return '';
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          try {
+            return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+          } catch (e) {
+            return d.toISOString().slice(0, 10);
+          }
+        }
+
+        function render(k) {
+          var s = state[k];
+          if (!s) return;
+          var btn = document.getElementById('btn-' + k);
+          var meta = document.getElementById('meta-' + k);
+          var notes = document.getElementById('notes-' + k);
+          if (btn && s.url) {
+            btn.href = s.url;
+            btn.setAttribute('download', '');
+            btn.textContent = KIND[k].label + ' (v' + s.ver + ')';
+          }
+          if (meta) {
+            meta.classList.remove('loading');
+            var parts = ['Versione ' + s.ver];
+            if (s.size) parts.push(KIND[k].file + ' ' + formatMb(s.size));
+            if (s.date) parts.push(formatDate(s.date));
+            meta.textContent = parts.join(' · ');
+          }
+          if (notes && s.notes) notes.href = s.notes;
+        }
+
+        function offer(k, info) {
+          if (!info || !info.url || !info.ver) return false;
+          if (!state[k]) {
+            state[k] = info;
+          } else {
+            var c = cmpVer(info.ver, state[k].ver);
+            if (c < 0) return false;
+            if (c === 0) {
+              for (var key in info) {
+                if (Object.prototype.hasOwnProperty.call(info, key) && info[key] && !state[k][key]) state[k][key] = info[key];
+              }
+              if (info.url && /\.(exe|dmg|apk)$/i.test(info.url)) state[k].url = info.url;
+            } else {
+              state[k] = info;
+            }
+          }
+          render(k);
+          syncHero();
+          return true;
+        }
+
+        function fetchJson(url, ms) {
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+          return fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .catch(function () { return null; })
+            .then(function (data) {
+              if (timer) clearTimeout(timer);
+              return data;
+            });
+        }
+
+        function pickAsset(rel, re) {
+          var list = Array.isArray(rel.assets) ? rel.assets : [];
+          for (var i = 0; i < list.length; i++) {
+            if (re.test(list[i].name || '')) return list[i];
+          }
+          return null;
+        }
+
+        function fromApi(releases) {
+          if (!Array.isArray(releases)) return false;
+          var found = false;
+          releases.forEach(function (rel) {
+            if (!rel || rel.draft || rel.prerelease) return;
+            var tag = String(rel.tag_name || '');
+            var k = null;
+            var re = null;
+            if (/^mobile-v\d/i.test(tag)) { k = 'android'; re = /\.apk$/i; }
+            else if (/^mac-v\d/i.test(tag)) { k = 'macos'; re = /\.dmg$/i; }
+            else if (/^v\d/i.test(tag)) { k = 'windows'; re = /\.exe$/i; }
+            if (!k) return;
+            var a = pickAsset(rel, re);
+            if (!a) return;
+            found = true;
+            offer(k, {
+              ver: tag.replace(/^(mobile-|mac-)?v/i, ''),
+              url: a.browser_download_url,
+              size: a.size,
+              date: rel.published_at || rel.created_at,
+              notes: rel.html_url || RELEASES + '/tag/' + tag
+            });
+          });
+          return found;
+        }
+
+        // Tema chiaro/scuro
+        var root = document.documentElement;
+        var moon = document.getElementById('themeIconMoon');
+        var sun = document.getElementById('themeIconSun');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        function applyTheme(t) {
+          root.setAttribute('data-theme', t);
+          if (moon && sun) {
+            moon.style.display = t === 'dark' ? 'none' : 'block';
+            sun.style.display = t === 'dark' ? 'block' : 'none';
+          }
+          if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#071114' : '#f4f7f6');
+          try { localStorage.setItem('quadra-download-theme', t); } catch (e) {}
+        }
+        var initialTheme = 'dark';
+        try {
+          var saved = localStorage.getItem('quadra-download-theme');
+          if (saved === 'light' || saved === 'dark') initialTheme = saved;
+          else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) initialTheme = 'light';
+        } catch (e) {}
+        applyTheme(initialTheme);
+        var themeBtn = document.getElementById('themeBtn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+          });
+        }
+
+        // Rilevamento dispositivo
+        function detectOs() {
+          var ua = navigator.userAgent || '';
+          var platform = navigator.platform || '';
+          if (/iPhone|iPad|iPod/i.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+          if (/Android/i.test(ua)) return 'android';
+          if (/Windows/i.test(ua) || /^Win/i.test(platform)) return 'windows';
+          if (/Mac/i.test(ua) || /Mac/i.test(platform)) return 'macos';
+          return 'unknown';
+        }
+        var currentOs = detectOs();
+        var osLabels = { ios: 'iPhone / iPad', android: 'Android', windows: 'Windows', macos: 'Mac' };
+
+        function syncHero() {
+          var heroBtn = document.getElementById('heroPrimaryBtn');
+          var heroLabel = document.getElementById('heroPrimaryLabel');
+          var heroNote = document.getElementById('heroDetectedNote');
+          if (!heroBtn || !heroLabel || !heroNote) return;
+          ['ios', 'android', 'windows', 'macos'].forEach(function (k) {
+            var card = document.getElementById('card-' + k);
+            if (card) card.classList.toggle('recommended', k === currentOs);
+          });
+          var cardBtn = currentOs !== 'unknown' ? document.getElementById('btn-' + currentOs) : null;
+          if (cardBtn) {
+            heroBtn.href = cardBtn.getAttribute('href') || WEB_APP_URL;
+            if (currentOs !== 'ios' && cardBtn.hasAttribute('download')) heroBtn.setAttribute('download', '');
+            else heroBtn.removeAttribute('download');
+            heroLabel.textContent = cardBtn.textContent;
+            heroNote.textContent = 'Dispositivo rilevato: ' + osLabels[currentOs];
+          } else {
+            heroBtn.href = '#card-windows';
+            heroBtn.removeAttribute('download');
+            heroLabel.textContent = 'Scegli la tua versione qui sotto';
+            heroNote.textContent = '';
+          }
+        }
+
+        syncHero();
+
+        // Verifica parallela su tutte le sorgenti (manifest raw senza rate-limit + API GitHub + versione Web live)
+        var status = document.getElementById('statusLine');
+        var bust = String(Date.now());
+        var gotRemote = false;
+
+        var pWin = fetchJson(RAW + 'latest-windows.json?_t=' + bust, 4000).then(function (w) {
+          if (w && w.version && w.exeUrl) {
+            gotRemote = true;
+            offer('windows', {
+              ver: String(w.version),
+              url: w.exeUrl,
+              size: w.size,
+              date: w.releasedAt,
+              notes: RELEASES + '/tag/v' + w.version
+            });
+          }
+        });
+        var pMac = fetchJson(RAW + 'latest-mac.json?_t=' + bust, 4000).then(function (m) {
+          if (m && m.version && m.dmgUrl) {
+            gotRemote = true;
+            offer('macos', {
+              ver: String(m.version),
+              url: m.dmgUrl,
+              size: m.size,
+              date: m.releasedAt,
+              notes: RELEASES + '/tag/mac-v' + m.version
+            });
+          }
+        });
+        var pAnd = fetchJson(RAW + 'latest-mobile.json?_t=' + bust, 4000).then(function (a) {
+          if (a && a.version && a.apkUrl) {
+            gotRemote = true;
+            offer('android', {
+              ver: String(a.version),
+              url: a.apkUrl,
+              size: a.size,
+              date: a.releasedAt,
+              notes: RELEASES + '/tag/mobile-v' + a.version
+            });
+          }
+        });
+        var pApi = fetchJson(API, 5000).then(function (releases) {
+          if (fromApi(releases)) gotRemote = true;
+        });
+        var pWeb = fetchJson('../precache-manifest.json?_t=' + bust, 3000).then(function (manifest) {
+          var rawWebVer = manifest && manifest.version ? String(manifest.version).split('-')[0] : '';
+          var metaIos = document.getElementById('meta-ios');
+          if (metaIos && /^\d+\.\d+\.\d+/.test(rawWebVer)) {
+            metaIos.textContent = 'Versione ' + rawWebVer + ' · App web sempre aggiornata';
+          }
+        });
+
+        Promise.all([pWin, pMac, pAnd, pApi, pWeb]).then(function () {
+          ['windows', 'macos', 'android'].forEach(function (k) {
+            if (!state[k]) {
+              state[k] = FALLBACK[k];
+              render(k);
+            }
+          });
+          syncHero();
+          if (status) {
+            status.textContent = gotRemote
+              ? 'Versioni verificate automaticamente su GitHub.'
+              : 'Impossibile verificare le versioni in questo momento: in caso di dubbio apri «Tutte le versioni».';
+          }
+        });
+
+        // Copia link
+        var copyBtn = document.getElementById('copyLinkBtn');
+        var copyWebBtn = document.getElementById('copyWebUrlBtn');
+        var toast = document.getElementById('toastBanner');
+        var toastTimer = null;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+        }
+        function copyText(text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              function () { showToast(successMsg); },
+              function () { showToast(text); }
+            );
+          } else {
+            showToast(text);
+          }
+        }
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            copyText(window.location.href.split('#')[0], 'Link copiato negli appunti');
+          });
+        }
+        if (copyWebBtn) {
+          copyWebBtn.addEventListener('click', function () {
+            var webFullUrl = WEB_APP_URL;
+            try {
+              webFullUrl = new URL(WEB_APP_URL, window.location.href).href;
+            } catch (e) {}
+            copyText(webFullUrl, 'Link app web copiato negli appunti');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
