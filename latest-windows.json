@@ -1,9 +1,9 @@
 {
-  "version": "0.20.0",
-  "exeUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/v0.20.0/Quadra-PDF-Setup-0.20.0.exe",
-  "ymlUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/v0.20.0/latest.yml",
-  "size": 203154708,
-  "sha512": "79Gr9jt5eudFAywf0OoVB5rimgjP3kMs0zySL14XHdO6F8lehhQmPuN9mabmVQzmvTJ3JcHFIh7BBfD4itE+EQ==",
-  "notes": "Installer Windows ufficiale di Quadra PDF (v0.20.0).",
-  "releasedAt": "2026-12-23T11:36:00.952Z"
+  "version": "0.20.2",
+  "exeUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/v0.20.2/Quadra-PDF-Setup-0.20.2.exe",
+  "ymlUrl": "https://github.com/checcoxmac/quadra-pdf-releases/releases/download/v0.20.2/latest.yml",
+  "size": 203182800,
+  "sha512": "w4laK/6T7xcjSThpXl25YK/M6xgfYz7uve5IkYtdLBHpG2BRjN3qleBXR1BmRj1Dpp6/VCtg24kH8lM0Dg1qsg==",
+  "notes": "Installer Windows ufficiale di Quadra PDF (v0.20.2).",
+  "releasedAt": "2026-12-23T19:48:24.184Z"
 }
